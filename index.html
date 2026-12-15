@@ -4,121 +4,516 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1730">
-<title>Home Energy Monitor</title>
-<meta name="claude:search" content="แดชบอร์ดติดตามการใช้พลังงานไฟฟ้าภายในบ้าน แสดงแรงดัน กระแส กำลังไฟ รายวัน รายเดือน ประวัติ และตั้งค่าอัตราค่าไฟ ข้อมูลเป็นข้อมูลจำลอง ธีมสีน้ำเงินเข้ม คล้ายแอปมิเตอร์ไฟอัจฉริยะ">
+<title>Home Energy Monitor - ระบบติดตามพลังงานไฟฟ้า 1 เฟส</title>
 <style>
 :root{--bg:#f3f6fb;--panel:#fff;--navy:#0b1730;--navy2:#142747;--blue:#2864e8;--cyan:#12a9c7;--green:#159b72;--amber:#e59a27;--red:#d94d59;--text:#17243a;--muted:#718096;--line:#e7edf5;--shadow:0 8px 28px rgba(24,45,82,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}button,input,select{font:inherit}
-.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:linear-gradient(180deg,var(--navy),#10213d);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;gap:12px;align-items:center;padding:0 8px}.brand-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2d7df5,#16b8c9);display:grid;place-items:center;font-size:23px}.brand strong{display:block;font-size:16px}.brand small{color:#9db0cb;font-size:11px}.nav-label{color:#8296b4;font-size:10px;letter-spacing:1.3px;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#b7c5d9;text-align:left;padding:12px;border-radius:10px;cursor:pointer;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#20385c;color:white}.nav .ico{width:20px;text-align:center}.side-foot{margin-top:auto;padding:14px;border:1px solid #2b4162;border-radius:12px;color:#aebed2;font-size:12px;line-height:1.6}.main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5}.top-left{display:flex;align-items:center;gap:12px}.menu-toggle{display:none;border:0;background:#edf3fb;border-radius:9px;padding:8px}.topbar h1{font-size:17px;margin:0}.topbar small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.user{display:flex;gap:10px;align-items:center}.avatar{width:36px;height:36px;border-radius:50%;background:#e7efff;color:#2864e8;display:grid;place-items:center;font-weight:700}.content{padding:28px 32px;max-width:1500px;margin:auto}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}.page-head h2{margin:0;font-size:23px}.page-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:9px 13px;border-radius:9px;cursor:pointer;font-size:12px}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn:hover{filter:brightness(.97)}.demo-note{background:#fff8e9;border:1px solid #f6dfae;color:#91621a;padding:10px 13px;border-radius:10px;font-size:12px;margin-bottom:18px}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.kpi-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#edf3ff;color:var(--blue);font-size:17px}.kpi-value{font-size:27px;font-weight:750;letter-spacing:-.6px;margin:13px 0 4px}.kpi-sub{font-size:11px;color:var(--muted)}.positive{color:var(--green)}.dashboard-grid{grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);margin-bottom:18px}.card-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}.card-title h3{margin:0;font-size:14px}.card-title span{font-size:11px;color:var(--muted)}.chart-wrap{height:245px;position:relative}.chart-wrap canvas{width:100%;height:100%}.legend{display:flex;gap:15px;color:var(--muted);font-size:11px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--blue)}.usage-summary{display:grid;gap:16px}.usage-row{display:flex;justify-content:space-between;font-size:12px}.progress{height:7px;background:#edf1f7;border-radius:20px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#2864e8,#16b8c9);border-radius:20px}.status{display:flex;align-items:center;gap:8px;color:var(--green);font-size:11px}.status:before{content:"";width:7px;height:7px;background:#21b883;border-radius:50%}.table-card{padding:0;overflow:hidden}.table-head{padding:18px 18px 8px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600;background:#fbfcfe}td strong{font-weight:650}.tag{font-size:10px;padding:4px 8px;border-radius:20px;background:#e8f7f1;color:#13845f}.tag.warn{background:#fff4df;color:#a36a10}.section{display:none}.section.active{display:block}.filters{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.filters select,.filters input{border:1px solid var(--line);background:#fff;padding:9px 11px;border-radius:9px;color:var(--text);font-size:12px}.report-grid{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.report-kpi{padding:17px}.report-kpi small{color:var(--muted)}.report-kpi b{display:block;font-size:22px;margin-top:8px}.history-tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.empty{padding:30px;text-align:center;color:var(--muted)}.settings-grid{grid-template-columns:1fr 1fr}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;color:var(--muted)}.field input{border:1px solid var(--line);border-radius:9px;padding:10px}.toast{position:fixed;bottom:20px;right:20px;background:#10213d;color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}.mobile-nav{display:none}
-@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.report-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.app{display:block}.sidebar{position:fixed;z-index:10;inset:0 auto 0 0;width:260px;transform:translateX(-105%);transition:.25s}.sidebar.open{transform:none}.topbar{height:64px;padding:0 16px}.menu-toggle{display:block}.content{padding:20px 14px 85px}.page-head{align-items:flex-start;flex-direction:column}.page-head h2{font-size:20px}.kpis{gap:10px}.card{padding:14px}.kpi-value{font-size:22px}.dashboard-grid{gap:12px}.chart-wrap{height:210px}.report-grid{grid-template-columns:1fr 1fr}.settings-grid{grid-template-columns:1fr}.user-name{display:none}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:6;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center}.mobile-nav button.active{color:var(--blue)}.mobile-nav span{font-size:18px}}
-.sidebar{background:linear-gradient(180deg,var(--navy),var(--navy-end,#10213d))}.nav button.active,.nav button:hover{background:var(--nav-active,#20385c)}.progress i{background:linear-gradient(90deg,var(--blue),var(--cyan))}.brand-icon{background:linear-gradient(135deg,var(--blue),var(--cyan))}
-.theme-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:7px 10px;cursor:pointer;font-size:14px}.sw{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 2px #fff}.sw.on{border-color:var(--text)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+button,input,select{font:inherit}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:linear-gradient(180deg,var(--navy),#10213d);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;gap:12px;align-items:center;padding:0 8px}
+.brand-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2d7df5,#16b8c9);display:grid;place-items:center;font-size:23px}
+.brand strong{display:block;font-size:16px}
+.brand small{color:#9db0cb;font-size:11px}
+.nav-label{color:#8296b4;font-size:10px;letter-spacing:1.3px;padding:0 12px;margin-bottom:8px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#b7c5d9;text-align:left;padding:12px;border-radius:10px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.nav button.active,.nav button:hover{background:#20385c;color:white}
+.nav .ico{width:20px;text-align:center}
+.side-foot{margin-top:auto;padding:14px;border:1px solid #2b4162;border-radius:12px;color:#aebed2;font-size:12px;line-height:1.6}
+.main{min-width:0}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5}
+.top-left{display:flex;align-items:center;gap:12px}
+.menu-toggle{display:none;border:0;background:#edf3fb;border-radius:9px;padding:8px;cursor:pointer}
+.topbar h1{font-size:17px;margin:0}
+.topbar small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.user{display:flex;gap:10px;align-items:center}
+.avatar{width:36px;height:36px;border-radius:50%;background:#e7efff;color:#2864e8;display:grid;place-items:center;font-weight:700}
+.content{padding:28px 32px;max-width:1500px;margin:auto}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.page-head h2{margin:0;font-size:23px}
+.page-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:9px 13px;border-radius:9px;cursor:pointer;font-size:12px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{filter:brightness(.97)}
+.status-banner{background:#fff8e9;border:1px solid #f6dfae;color:#91621a;padding:11px 14px;border-radius:10px;font-size:12px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.status-banner.live{background:#e8f7f1;border-color:#b6e6d3;color:#13845f}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:600}
+.kpi-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#edf3ff;color:var(--blue);font-size:17px}
+.kpi-value{font-size:28px;font-weight:750;letter-spacing:-.6px;margin:12px 0 4px}
+.kpi-value small{font-size:14px;font-weight:600;color:var(--muted);margin-left:4px}
+.kpi-sub{font-size:11px;color:var(--muted)}
+.dashboard-grid{grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);margin-bottom:18px}
+.card-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+.card-title h3{margin:0;font-size:14px}
+.card-title span{font-size:11px;color:var(--muted)}
+.chart-wrap{height:245px;position:relative}
+.chart-wrap canvas{width:100%;height:100%}
+.usage-summary{display:grid;gap:16px}
+.usage-row{display:flex;justify-content:space-between;font-size:12px}
+.progress{height:7px;background:#edf1f7;border-radius:20px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#2864e8,#16b8c9);border-radius:20px;transition:width .4s}
+.table-card{padding:0;overflow:hidden}
+.table-head{padding:18px 18px 8px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;background:#fbfcfe}
+.tag{font-size:10px;padding:4px 8px;border-radius:20px;background:#e8f7f1;color:#13845f}
+.tag.warn{background:#fff4df;color:#a36a10}
+.section{display:none}
+.section.active{display:block}
+.report-grid{grid-template-columns:repeat(3,1fr);margin-bottom:18px}
+.report-kpi{padding:17px}
+.report-kpi small{color:var(--muted)}
+.report-kpi b{display:block;font-size:22px;margin-top:8px}
+.settings-grid{grid-template-columns:1fr 1fr}
+.field{display:grid;gap:7px;margin:14px 0}
+.field label{font-size:12px;color:var(--muted)}
+.field input{border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--panel);color:var(--text)}
+.toast{position:fixed;bottom:20px;right:20px;background:#10213d;color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:none}
+.mobile-nav{display:none}
+.theme-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:7px 10px;cursor:pointer;font-size:14px}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--panel:#121c31;--text:#e6edf7;--muted:#8fa0ba;--line:#22304a;--shadow:0 8px 28px rgba(0,0,0,.35)}
-[data-theme="dark"] .topbar,[data-theme="dark"] .btn,[data-theme="dark"] .filters select,[data-theme="dark"] .filters input,[data-theme="dark"] .field input,[data-theme="dark"] .mobile-nav{background:var(--panel);color:var(--text)}[data-theme="dark"] .btn.primary{background:var(--blue);color:#fff}[data-theme="dark"] th{background:#17233b}[data-theme="dark"] .progress{background:#22304a}[data-theme="dark"] .kpi-icon,[data-theme="dark"] .avatar,[data-theme="dark"] .menu-toggle{background:#1b2c4d;color:var(--text)}[data-theme="dark"] .demo-note{background:#2b2312;border-color:#5a4720;color:#e6c07a}[data-theme="dark"] .tag{background:#12332a;color:#5ad1a3}[data-theme="dark"] .tag.warn{background:#3a2c10;color:#f0b64c}[data-theme="dark"] .sw{box-shadow:inset 0 0 0 2px #121c31}
+[data-theme="dark"] .topbar,[data-theme="dark"] .btn,[data-theme="dark"] .mobile-nav{background:var(--panel);color:var(--text)}
+[data-theme="dark"] .btn.primary{background:var(--blue);color:#fff}
+[data-theme="dark"] th{background:#17233b}
+[data-theme="dark"] .progress{background:#22304a}
+[data-theme="dark"] .kpi-icon,[data-theme="dark"] .avatar,[data-theme="dark"] .menu-toggle{background:#1b2c4d;color:var(--text)}
+[data-theme="dark"] .status-banner{background:#2b2312;border-color:#5a4720;color:#e6c07a}
+[data-theme="dark"] .status-banner.live{background:#12332a;border-color:#1f5e4d;color:#5ad1a3}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.report-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+  .app{display:block}
+  .sidebar{position:fixed;z-index:10;inset:0 auto 0 0;width:260px;transform:translateX(-105%);transition:.25s}
+  .sidebar.open{transform:none}
+  .topbar{height:64px;padding:0 16px}
+  .menu-toggle{display:block}
+  .content{padding:20px 14px 85px}
+  .page-head{align-items:flex-start;flex-direction:column}
+  .kpis{gap:10px}
+  .card{padding:14px}
+  .kpi-value{font-size:22px}
+  .report-grid{grid-template-columns:1fr 1fr}
+  .settings-grid{grid-template-columns:1fr}
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);z-index:6;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+  .mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center}
+  .mobile-nav button.active{color:var(--blue)}
+  .mobile-nav span{font-size:18px}
+}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-icon">⚡</div><div><strong>Home Energy</strong><small>MONITORING SYSTEM</small></div></div>
-  <div><div class="nav-label">เมนูหลัก</div><nav class="nav" id="nav">
-    <button class="active" data-page="dashboard"><span class="ico">▦</span>ภาพรวมระบบ</button>
-    <button data-page="daily"><span class="ico">◷</span>การใช้ไฟรายวัน</button>
-    <button data-page="monthly"><span class="ico">▤</span>รายงานรายเดือน</button>
-    <button data-page="history"><span class="ico">▣</span>ประวัติการใช้ไฟ</button>
-    <button data-page="settings"><span class="ico">⚙</span>ตั้งค่าระบบ</button>
-  </nav></div>
-  <div class="side-foot">● โหมดทดลองใช้งาน<br>ข้อมูลทั้งหมดเป็นข้อมูลจำลอง<br>ยังไม่ได้เชื่อมต่อมิเตอร์จริง</div>
+  <div class="brand">
+    <div class="brand-icon">⚡</div>
+    <div><strong>Home Energy</strong><small>1-PHASE METER SYSTEM</small></div>
+  </div>
+  <div>
+    <div class="nav-label">เมนูหลัก</div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span>ภาพรวมระบบ</button>
+      <button data-page="daily"><span class="ico">◷</span>กราฟกำลังไฟสด</button>
+      <button data-page="monthly"><span class="ico">▤</span>คำนวณค่าไฟ</button>
+      <button data-page="history"><span class="ico">▣</span>ประวัติการบันทึก</button>
+      <button data-page="settings"><span class="ico">⚙</span>ตั้งค่า Firebase</button>
+    </nav>
+  </div>
+  <div class="side-foot" id="sideStatus">
+    ● รอการเชื่อมต่อบอร์ด<br>ระบบ: 1 เฟส 220-240 VAC<br>พิกัดสูงสุด: 500 W
+  </div>
 </aside>
+
 <main class="main">
-<header class="topbar"><div class="top-left"><button class="menu-toggle" id="menuToggle">☰</button><div><h1 id="topTitle">ภาพรวมระบบ</h1><small>Home Energy Monitor / ระบบติดตามพลังงานไฟฟ้า</small></div></div><div class="user"><button class="theme-btn" id="themeBtn" title="สลับโหมดมืด/สว่าง">🌙</button><div class="avatar">HM</div><div class="user-name"><strong style="font-size:12px">ผู้ใช้งานทดลอง</strong><small style="display:block;color:var(--muted)">Demo account</small></div></div></header>
-<div class="content">
-<section class="section active" id="dashboard">
-  <div class="page-head"><div><h2>ภาพรวมการใช้พลังงาน</h2><p>ติดตามสถานะและการใช้ไฟฟ้าภายในบ้านแบบจำลอง</p></div><div class="actions"><button class="btn" id="refreshBtn">↻ รีเฟรชข้อมูล</button><button class="btn primary" id="exportBtn">↓ ส่งออก CSV</button></div></div>
-  <div class="demo-note">ⓘ โหมดจำลอง: ตัวเลขและกราฟในระบบนี้เป็นข้อมูลตัวอย่าง ไม่ใช่ค่าจากมิเตอร์ไฟฟ้าจริง</div>
-  <div class="grid kpis">
-    <div class="card"><div class="kpi-top">แรงดันไฟฟ้า <span class="kpi-icon">⌁</span></div><div class="kpi-value">230.4 <small style="font-size:13px;color:var(--muted)">V</small></div><div class="kpi-sub">ค่าจำลอง ณ ขณะนี้</div></div>
-    <div class="card"><div class="kpi-top">กระแสไฟฟ้า <span class="kpi-icon">↯</span></div><div class="kpi-value">8.52 <small style="font-size:13px;color:var(--muted)">A</small></div><div class="kpi-sub">ค่าจำลอง ณ ขณะนี้</div></div>
-    <div class="card"><div class="kpi-top">กำลังไฟฟ้า <span class="kpi-icon">⚡</span></div><div class="kpi-value">1.82 <small style="font-size:13px;color:var(--muted)">kW</small></div><div class="kpi-sub">กำลังไฟฟ้าขณะใช้งาน</div></div>
-    <div class="card"><div class="kpi-top">พลังงานเดือนนี้ <span class="kpi-icon">▥</span></div><div class="kpi-value" id="kwhNow">320.0 <small style="font-size:13px;color:var(--muted)">kWh</small></div><div class="kpi-sub"><span class="positive">▲ 4.2%</span> เทียบกับเดือนก่อน</div></div>
+  <header class="topbar">
+    <div class="top-left">
+      <button class="menu-toggle" id="menuBtn">☰</button>
+      <div>
+        <h1 id="pageTitle">ภาพรวมระบบ</h1>
+        <small>Single-Phase Electrical Energy Meter (Arduino Mega + ESP8266)</small>
+      </div>
+    </div>
+    <div class="user">
+      <button class="theme-btn" id="themeBtn" title="สลับโหมดมืด/สว่าง">🌙</button>
+      <div class="avatar">HM</div>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- แถบแจ้งสถานะการรับค่าจริง -->
+    <div class="status-banner" id="connBanner">
+      <span id="connText">⏳ กำลังรอรับข้อมูลจริงจาก Firebase (/meter.json) — ตรวจสอบลิงก์ Firebase ในหน้าตั้งค่า</span>
+      <small id="lastUpdate">อัปเดตล่าสุด: -</small>
+    </div>
+
+    <!-- 1. หน้าภาพรวมระบบ -->
+    <section class="section active" id="sec-dashboard">
+      <div class="page-head">
+        <div>
+          <h2>ค่าพลังงานไฟฟ้าแบบเรียลไทม์</h2>
+          <p>แสดงค่าที่วัดได้จริงจากโมดูล PZEM-004T ผ่านบอร์ด ESP8266 NodeMCU</p>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="fetchRealEnergyData(true)">↻ ดึงข้อมูลทันที</button>
+          <button class="btn primary" onclick="exportCSV()">↓ ส่งออก CSV</button>
+        </div>
+      </div>
+
+      <!-- การ์ด 6 ค่าหลักตามแบบโครงงาน -->
+      <div class="grid kpis">
+        <div class="card">
+          <div class="kpi-top"><span>แรงดันไฟฟ้า (Voltage)</span><div class="kpi-icon">∿</div></div>
+          <div class="kpi-value"><span id="val-v">0.0</span><small>V</small></div>
+          <div class="kpi-sub">ระบบไฟฟ้า 1 เฟส 220–240 VAC</div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span>กระแสไฟฟ้า (Current)</span><div class="kpi-icon">⚡</div></div>
+          <div class="kpi-value"><span id="val-a">0.00</span><small>A</small></div>
+          <div class="kpi-sub">พิกัดไม่เกิน 2.27 A (@ 220V)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span>กำลังไฟฟ้า (Active Power)</span><div class="kpi-icon">💡</div></div>
+          <div class="kpi-value"><span id="val-w">0.0</span><small>W</small></div>
+          <div class="kpi-sub">รองรับโหลดสูงสุดไม่เกิน 500 W</div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span>พลังงานสะสม (Energy)</span><div class="kpi-icon">🔋</div></div>
+          <div class="kpi-value"><span id="val-kwh">0.00</span><small>kWh</small></div>
+          <div class="kpi-sub">หน่วยไฟฟ้าสะสมทั้งหมด</div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span>ความถี่ไฟฟ้า (Frequency)</span><div class="kpi-icon">〰</div></div>
+          <div class="kpi-value"><span id="val-hz">0.0</span><small>Hz</small></div>
+          <div class="kpi-sub">มาตรฐานระบบไฟฟ้า 50.0 Hz</div>
+        </div>
+        <div class="card">
+          <div class="kpi-top"><span>ตัวประกอบกำลัง (Power Factor)</span><div class="kpi-icon">📊</div></div>
+          <div class="kpi-value"><span id="val-pf">0.00</span><small>P.F</small></div>
+          <div class="kpi-sub">ค่าประสิทธิภาพการใช้กำลังไฟฟ้า</div>
+        </div>
+      </div>
+
+      <div class="grid dashboard-grid">
+        <div class="card">
+          <div class="card-title">
+            <h3>กราฟกำลังไฟฟ้า (W) แบบเรียลไทม์</h3>
+            <span>อัปเดตอัตโนมัติทุก 3 วินาที</span>
+          </div>
+          <div class="chart-wrap"><canvas id="liveChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <h3>ขอบเขตการทำงานของเครื่อง</h3>
+            <span>สเปกโครงงาน</span>
+          </div>
+          <div class="usage-summary">
+            <div>
+              <div class="usage-row"><span>ภาระโหลดปัจจุบัน (เต็ม 500 W)</span><strong id="load-pct">0%</strong></div>
+              <div class="progress"><i id="load-bar" style="width:0%"></i></div>
+            </div>
+            <div>
+              <div class="usage-row"><span>ค่าไฟโดยประมาณ (4.50 บาท/หน่วย)</span><strong id="est-cost">0.00 ฿</strong></div>
+              <div class="progress"><i style="width:100%;background:#159b72"></i></div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:12px">
+              • ความคลาดเคลื่อน (Error): ≤ ±5%<br>
+              • ระบบสำรองไฟตัวเครื่อง: 5 วัน (LiFePO4 12.8V 60Ah)<br>
+              • การเชื่อมต่อ: ESP8266 Wi-Fi &rarr; Firebase
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. หน้ากราฟกำลังไฟสด -->
+    <section class="section" id="sec-daily">
+      <div class="page-head">
+        <div><h2>กราฟแนวโน้มกำลังไฟฟ้าสด</h2><p>บันทึกค่ากำลังไฟฟ้าล่าสุด 20 ครั้งที่รับมาจากบอร์ด</p></div>
+      </div>
+      <div class="card">
+        <div class="chart-wrap" style="height:320px"><canvas id="liveChart2"></canvas></div>
+      </div>
+    </section>
+
+    <!-- 3. หน้าคำนวณค่าไฟ -->
+    <section class="section" id="sec-monthly">
+      <div class="page-head">
+        <div><h2>สรุปพลังงานและค่าไฟฟ้า</h2><p>คำนวณจากค่า Energy (kWh) จริงที่บอร์ดส่งเข้ามา</p></div>
+      </div>
+      <div class="grid report-grid">
+        <div class="card report-kpi"><small>พลังงานสะสมทั้งหมด</small><b id="rep-kwh">0.00 kWh</b></div>
+        <div class="card report-kpi"><small>อัตราค่าไฟที่ตั้งไว้</small><b id="rep-rate">4.50 บาท/หน่วย</b></div>
+        <div class="card report-kpi"><small>ยอดค่าไฟรวมโดยประมาณ</small><b id="rep-cost">0.00 บาท</b></div>
+      </div>
+    </section>
+
+    <!-- 4. หน้าประวัติการบันทึก -->
+    <section class="section" id="sec-history">
+      <div class="page-head">
+        <div><h2>ประวัติค่าที่รับเข้ามาล่าสุด</h2><p>รายการข้อมูลจริงที่ถูกส่งมาจาก ESP8266 ในเซสชันนี้</p></div>
+        <button class="btn primary" onclick="exportCSV()">↓ ดาวน์โหลดไฟล์ CSV</button>
+      </div>
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>เวลา</th><th>แรงดัน (V)</th><th>กระแส (A)</th><th>กำลังไฟ (W)</th><th>พลังงาน (kWh)</th><th>ความถี่ (Hz)</th><th>P.F</th><th>สถานะ</th></tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px">ยังไม่มีข้อมูลส่งเข้ามาจากบอร์ด</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. หน้าตั้งค่า Firebase -->
+    <section class="section" id="sec-settings">
+      <div class="page-head">
+        <div><h2>ตั้งค่าการเชื่อมต่อ Firebase</h2><p>ใส่ลิงก์ URL ของ Firebase Realtime Database เพื่อรับค่าจริงจากบอร์ด</p></div>
+      </div>
+      <div class="grid settings-grid">
+        <div class="card">
+          <h3>ลิงก์ฐานข้อมูล Firebase</h3>
+          <div class="field">
+            <label>Firebase Realtime Database URL (ไม่ต้องใส่ /meter.json ต่อท้าย)</label>
+            <input type="text" id="fbUrlInput" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app">
+          </div>
+          <div class="field">
+            <label>อัตราค่าไฟฟ้า (บาท ต่อ kWh)</label>
+            <input type="number" step="0.01" id="rateInput" value="4.50">
+          </div>
+          <button class="btn primary" onclick="saveSettings()">บันทึกการตั้งค่า</button>
+        </div>
+        <div class="card">
+          <h3>โครงสร้างข้อมูลที่บอร์ด ESP8266 ต้องส่ง</h3>
+          <p style="font-size:12px;color:var(--muted);line-height:1.7">
+            บอร์ด ESP8266 จะส่งข้อมูลแบบ JSON ไปที่ Path <b><code>/meter</code></b> โดยมีชื่อตัวแปรดังนี้:<br>
+            • <code>voltage</code> (V)<br>
+            • <code>current</code> (A)<br>
+            • <code>power</code> (W)<br>
+            • <code>energy</code> (kWh)<br>
+            • <code>frequency</code> (Hz)<br>
+            • <code>pf</code> (Power Factor)
+          </p>
+        </div>
+      </div>
+    </section>
   </div>
-  <div class="grid dashboard-grid">
-    <div class="card"><div class="card-title"><h3>แนวโน้มการใช้ไฟฟ้า</h3><span>6 เดือนล่าสุด · kWh</span></div><div class="chart-wrap"><canvas id="mainChart"></canvas></div><div class="legend"><span><i class="dot"></i>พลังงานที่ใช้ (kWh)</span></div></div>
-    <div class="card"><div class="card-title"><h3>สรุปการใช้ไฟเดือนนี้</h3><span>ธันวาคม 2569</span></div><div class="usage-summary">
-      <div><div class="usage-row"><span>ใช้ไฟฟ้าแล้ว</span><strong>320.0 kWh</strong></div><div class="progress"><i style="width:64%"></i></div></div>
-      <div><div class="usage-row"><span>เป้าหมายรายเดือน</span><strong>500 kWh</strong></div><div class="kpi-sub" style="margin-top:6px">ใช้ไปแล้ว 64% ของเป้าหมาย</div></div>
-      <div><div class="usage-row"><span>ค่าไฟประมาณการ</span><strong>฿1,280.00</strong></div><div class="kpi-sub" style="margin-top:6px">คำนวณจากอัตราตัวอย่าง 4 บาท/kWh</div></div>
-      <div class="status">ระบบจำลองพร้อมใช้งาน</div>
-    </div></div>
-  </div>
-  <div class="card table-card"><div class="table-head card-title"><h3>รายการใช้ไฟฟ้าล่าสุด</h3><span>ข้อมูลตัวอย่าง</span></div><div class="table-wrap"><table><thead><tr><th>วันที่</th><th>ช่วงเวลา</th><th>พลังงาน</th><th>ค่าไฟประมาณการ</th><th>สถานะ</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
-</section>
-<section class="section" id="daily">
- <div class="page-head"><div><h2>การใช้ไฟฟ้ารายวัน</h2><p>ดูปริมาณพลังงานที่ใช้ในแต่ละวัน</p></div><div class="filters"><select id="dailyMonth"><option value="ธันวาคม 2569">ธันวาคม 2569</option><option value="พฤศจิกายน 2569">พฤศจิกายน 2569</option></select></div></div>
- <div class="demo-note">ⓘ ข้อมูลรายวันเป็นข้อมูลจำลองสำหรับทดลองการแสดงผล</div>
- <div class="grid dashboard-grid"><div class="card"><div class="card-title"><h3>ปริมาณการใช้ไฟรายวัน</h3><span>kWh / วัน</span></div><div class="chart-wrap"><canvas id="dailyChart"></canvas></div></div><div class="card"><div class="card-title"><h3>สรุปประจำวัน</h3></div><div class="usage-summary"><div><small style="color:var(--muted)">ค่าเฉลี่ยต่อวัน</small><div class="kpi-value">10.32 kWh</div></div><div><small style="color:var(--muted)">วันที่ใช้สูงสุด</small><div style="font-size:19px;font-weight:700;margin-top:7px">14.8 kWh</div></div><div><small style="color:var(--muted)">วันที่ใช้น้อยสุด</small><div style="font-size:19px;font-weight:700;margin-top:7px">6.2 kWh</div></div></div></div></div>
- <div class="card table-card"><div class="table-head"><h3 style="font-size:14px;margin:0">รายละเอียดรายวัน</h3></div><div class="table-wrap"><table><thead><tr><th>วันที่</th><th>พลังงาน (kWh)</th><th>ค่าไฟประมาณการ</th><th>เทียบค่าเฉลี่ย</th></tr></thead><tbody id="dailyRows"></tbody></table></div></div>
-</section>
-<section class="section" id="monthly">
- <div class="page-head"><div><h2>รายงานรายเดือน</h2><p>เปรียบเทียบการใช้พลังงานและค่าไฟย้อนหลัง</p></div><button class="btn primary" id="monthlyExport">↓ ดาวน์โหลดรายงาน CSV</button></div>
- <div class="demo-note">ⓘ ค่าไฟเป็นการประมาณจากอัตราตัวอย่าง 4 บาท/kWh ยังไม่รวมโครงสร้างค่าไฟจริง เช่น Ft ค่าบริการ และ VAT</div>
- <div class="grid report-grid"><div class="card report-kpi"><small>ใช้ไฟเดือนนี้</small><b>320.0 kWh</b><span class="kpi-sub positive">เพิ่มขึ้น 4.2%</span></div><div class="card report-kpi"><small>ค่าไฟประมาณการ</small><b>฿1,280.00</b><span class="kpi-sub">อัตราตัวอย่าง 4 บาท/kWh</span></div><div class="card report-kpi"><small>เฉลี่ยต่อวัน</small><b>10.32 kWh</b><span class="kpi-sub">เดือนธันวาคม 2569</span></div></div>
- <div class="card"><div class="card-title"><h3>เปรียบเทียบการใช้ไฟรายเดือน</h3><span>กรกฎาคม – ธันวาคม 2569</span></div><div class="chart-wrap"><canvas id="monthlyChart"></canvas></div></div>
- <div class="card table-card" style="margin-top:16px"><div class="table-head"><h3 style="font-size:14px;margin:0">สรุปย้อนหลัง</h3></div><div class="table-wrap"><table><thead><tr><th>เดือน</th><th>พลังงาน (kWh)</th><th>ค่าไฟประมาณการ</th><th>เปลี่ยนแปลง</th></tr></thead><tbody id="monthlyRows"></tbody></table></div></div>
-</section>
-<section class="section" id="history">
- <div class="page-head"><div><h2>ประวัติการใช้ไฟฟ้า</h2><p>ค้นหาและตรวจสอบข้อมูลย้อนหลัง</p></div></div>
- <div class="history-tools"><div class="filters"><input type="date" id="fromDate" value="2026-12-01"><input type="date" id="toDate" value="2026-12-13"><button class="btn primary" id="searchHistory">ค้นหา</button></div><button class="btn" id="historyExport">↓ ส่งออก CSV</button></div>
- <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>วันที่</th><th>เวลา</th><th>แรงดัน (V)</th><th>กระแส (A)</th><th>กำลัง (W)</th><th>พลังงาน (kWh)</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
-</section>
-<section class="section" id="settings">
- <div class="page-head"><div><h2>ตั้งค่าระบบ</h2><p>กำหนดข้อมูลสำหรับระบบทดลอง</p></div></div>
- <div class="grid settings-grid"><div class="card"><h3 style="font-size:14px;margin-top:0">ข้อมูลบ้าน</h3><div class="field"><label>ชื่อระบบ</label><input value="Home Energy Monitor" id="systemName"></div><div class="field"><label>ชื่อสถานที่</label><input value="บ้านของฉัน" id="homeName"></div><div class="field"><label>ประเภทระบบไฟฟ้า</label><input value="1 เฟส 230V" disabled></div><button class="btn primary" id="saveSettings">บันทึกการตั้งค่า</button></div>
- <div class="card"><h3 style="font-size:14px;margin-top:0">การคำนวณค่าไฟ</h3><div class="field"><label>อัตราค่าไฟตัวอย่าง (บาท/kWh)</label><input type="number" min="0" step=".01" id="rate" value="4"></div><div class="field"><label>เป้าหมายการใช้ไฟต่อเดือน (kWh)</label><input type="number" min="0" id="target" value="500"></div><button class="btn primary" id="saveRate">บันทึกอัตราตัวอย่าง</button><p class="kpi-sub">การตั้งค่านี้ใช้เพื่อสาธิตเท่านั้น ไม่ใช่อัตราค่าไฟจริงของการไฟฟ้า</p></div></div>
- <div class="card" style="margin-top:16px"><h3 style="font-size:14px;margin-top:0">หน้าตาและธีม</h3><div class="field"><label>โหมดสี</label><div class="actions"><button class="btn" data-mode="light">☀ สว่าง</button><button class="btn" data-mode="dark">🌙 มืด</button></div></div><div class="field"><label>สีหลัก</label><div class="actions" id="swatches"></div></div></div>
- <div class="card" style="margin-top:16px"><h3 style="font-size:14px;margin-top:0">สถานะการเชื่อมต่อ</h3><div class="usage-row"><span>แหล่งข้อมูล</span><strong>ข้อมูลจำลอง (Demo)</strong></div><div class="usage-row" style="margin-top:12px"><span>Firebase</span><span class="tag warn">ยังไม่ได้เชื่อมต่อ</span></div><div class="usage-row" style="margin-top:12px"><span>มิเตอร์จริง / Arduino</span><span class="tag warn">ยังไม่ได้ติดตั้ง</span></div></div>
-</section>
-</div>
 </main>
 </div>
-<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="dashboard"><span>▦</span>ภาพรวม</button><button data-page="daily"><span>◷</span>รายวัน</button><button data-page="monthly"><span>▤</span>รายเดือน</button><button data-page="history"><span>▣</span>ประวัติ</button><button data-page="settings"><span>⚙</span>ตั้งค่า</button></nav>
+
+<nav class="mobile-nav" id="mobileNav">
+  <button class="active" data-page="dashboard"><span>▦</span>ภาพรวม</button>
+  <button data-page="daily"><span>◷</span>กราฟสด</button>
+  <button data-page="monthly"><span>▤</span>ค่าไฟ</button>
+  <button data-page="history"><span>▣</span>ประวัติ</button>
+  <button data-page="settings"><span>⚙</span>ตั้งค่า</button>
+</nav>
 <div class="toast" id="toast"></div>
+
 <script>
-const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const months=['ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'], monthVals=[250,280,260,310,290,320];
-const dailyVals=[8.2,9.4,10.1,11.3,9.8,12.2,10.7,8.9,11.8,13.1,9.5,10.4,14.8,8.7,9.2,10.8,11.4,7.6,10.1,12.3,9.9,10.5,11.7,8.4,9.1,10.2,11.5,9.7,10.9,10.3,10.6];
-const $=id=>document.getElementById(id);
-function chart(id,labels,values,color='#2864e8'){const c=$(id);if(!c)return;const dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);const pad={l:38,r:12,t:15,b:30},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b,max=Math.ceil(Math.max(...values)*1.2/50)*50||10; x.font='10px system-ui';const css=getComputedStyle(document.documentElement);if(color==='#2864e8')color=css.getPropertyValue('--blue').trim();else if(color==='#12a9c7')color=css.getPropertyValue('--cyan').trim();x.strokeStyle=css.getPropertyValue('--line').trim();x.fillStyle=css.getPropertyValue('--muted').trim();x.lineWidth=1;for(let i=0;i<=4;i++){let y=pad.t+ch*i/4;x.beginPath();x.moveTo(pad.l,y);x.lineTo(w-pad.r,y);x.stroke();x.fillText(Math.round(max*(1-i/4)),3,y+3)}let pts=values.map((v,i)=>({x:pad.l+(labels.length===1?cw/2:i*cw/(labels.length-1)),y:pad.t+ch-(v/max)*ch}));x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.strokeStyle=color;x.lineWidth=2.5;x.stroke();pts.forEach((p,i)=>{x.beginPath();x.arc(p.x,p.y,3.5,0,Math.PI*2);x.fillStyle=color;x.fill();x.fillStyle=css.getPropertyValue('--muted').trim();x.textAlign='center';x.fillText(labels[i],p.x,h-8)});}
-function money(v){return '฿'+(v*rate).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})}
-let rate=4;
-const recent=[['13 ธ.ค. 2569','08:00–09:00',1.82],['13 ธ.ค. 2569','07:00–08:00',1.24],['12 ธ.ค. 2569','20:00–21:00',2.10],['12 ธ.ค. 2569','19:00–20:00',1.65],['12 ธ.ค. 2569','18:00–19:00',1.38]];
-function render(){ $('recentRows').innerHTML=recent.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><strong>${r[2].toFixed(2)} kWh</strong></td><td>${money(r[2])}</td><td><span class="tag">ปกติ</span></td></tr>`).join('');
-$('dailyRows').innerHTML=dailyVals.slice(0,13).map((v,i)=>`<tr><td>${String(i+1).padStart(2,'0')} ธ.ค. 2569</td><td>${v.toFixed(1)}</td><td>${money(v)}</td><td>${v>10.32?'<span class="tag warn">สูงกว่าค่าเฉลี่ย</span>':'<span class="tag">ต่ำกว่าค่าเฉลี่ย</span>'}</td></tr>`).join('');
-$('monthlyRows').innerHTML=months.map((m,i)=>`<tr><td>${m} 2569</td><td>${monthVals[i].toFixed(1)}</td><td>${money(monthVals[i])}</td><td>${i===0?'—':(monthVals[i]-monthVals[i-1]>0?'+':'')+((monthVals[i]-monthVals[i-1])/monthVals[i-1]*100).toFixed(1)+'%'}</td></tr>`).join('');
-$('historyRows').innerHTML=Array.from({length:12},(_,i)=>`<tr><td>13/12/2569</td><td>${String(8+i).padStart(2,'0')}:00</td><td>${(229.5+(i%4)*.4).toFixed(1)}</td><td>${(5.2+(i%5)*.7).toFixed(2)}</td><td>${(1200+(i%4)*180).toFixed(0)}</td><td>${(1.2+(i%4)*.18).toFixed(2)}</td></tr>`).join('');
-chart('mainChart',months,monthVals);chart('dailyChart',dailyVals.slice(0,13).map((_,i)=>String(i+1)),dailyVals.slice(0,13),'#12a9c7');chart('monthlyChart',months,monthVals,'#12a9c7');}
-const titles={dashboard:'ภาพรวมระบบ',daily:'การใช้ไฟฟ้ารายวัน',monthly:'รายงานรายเดือน',history:'ประวัติการใช้ไฟ',settings:'ตั้งค่าระบบ'};
-function go(page){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('topTitle').textContent=titles[page];$('sidebar').classList.remove('open');setTimeout(render,30);window.scrollTo(0,0)}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-$('menuToggle').onclick=()=>$('sidebar').classList.toggle('open');
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
-function csv(name,rows){let data=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');let blob=new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8;'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);toast('เตรียมไฟล์ CSV แล้ว')}
-function exportMonthly(){csv('home-energy-monthly-demo.csv',[['เดือน','พลังงาน kWh','ค่าไฟประมาณการ THB'],...months.map((m,i)=>[m+' 2569',monthVals[i],(monthVals[i]*rate).toFixed(2)])])}
-$('exportBtn').onclick=exportMonthly;$('monthlyExport').onclick=exportMonthly;$('historyExport').onclick=()=>csv('home-energy-history-demo.csv',[['วันที่','เวลา','แรงดัน V','กระแส A','กำลัง W','พลังงาน kWh'],...Array.from({length:12},(_,i)=>['13/12/2569',String(8+i)+':00',230,6.2,1426,1.42])]);
-$('refreshBtn').onclick=()=>{render();toast('อัปเดตข้อมูลจำลองแล้ว')};$('searchHistory').onclick=()=>toast('แสดงประวัติข้อมูลจำลองตามช่วงวันที่ที่เลือก');
-$('saveSettings').onclick=()=>{LS.set('hem-name',$('systemName').value);LS.set('hem-home',$('homeName').value);toast('บันทึกการตั้งค่าในอุปกรณ์นี้แล้ว')};
-$('saveRate').onclick=()=>{rate=Math.max(0,Number($('rate').value)||0);LS.set('hem-rate',rate);toast('บันทึกอัตราค่าไฟตัวอย่างแล้ว');render()};
-if(LS.get('hem-rate')){rate=Number(LS.get('hem-rate'));$('rate').value=rate}
-if(LS.get('hem-name'))$('systemName').value=LS.get('hem-name');if(LS.get('hem-home'))$('homeName').value=LS.get('hem-home');
-const PRESETS={'ฟ้า':['#2864e8','#12a9c7','#0b1730','#10213d','#20385c'],'เขียว':['#159b72','#1aa6a0','#0a2a24','#0f3b32','#1b4f43'],'ส้ม':['#e5731f','#e59a27','#2a1608','#3a200d','#523018'],'ม่วง':['#7a4fe0','#9a6ae8','#1c1038','#271650','#3a2570']};
-function applyTheme(mode,name){const r=document.documentElement,p=PRESETS[name]||PRESETS['ฟ้า'];r.dataset.theme=mode;['--blue','--cyan','--navy','--navy-end','--nav-active'].forEach((k,i)=>r.style.setProperty(k,p[i]));LS.set('hem-mode',mode);LS.set('hem-accent',name);document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('primary',b.dataset.mode===mode));document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.name===name));$('themeBtn').textContent=mode==='dark'?'☀':'🌙';setTimeout(render,30)}
-$('swatches').innerHTML=Object.keys(PRESETS).map(n=>`<button class="sw" data-name="${n}" title="${n}" style="background:${PRESETS[n][0]}"></button>`).join('');
-const curMode=()=>document.documentElement.dataset.theme||'light',curAccent=()=>LS.get('hem-accent')||'ฟ้า';
-document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>applyTheme(curMode(),b.dataset.name));
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>applyTheme(b.dataset.mode,curAccent()));
-$('themeBtn').onclick=()=>applyTheme(curMode()==='dark'?'light':'dark',curAccent());
-applyTheme(LS.get('hem-mode')||(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),curAccent());
-window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(render,120)});render();
+// ================= ใส่ลิงก์ Firebase ของคุณตรงนี้ได้ทันที =================
+const DEFAULT_FIREBASE_URL = ""; // ตัวอย่าง: "https://home-energy-default-rtdb.asia-southeast1.firebasedatabase.app"
+// =====================================================================
+
+let fbBaseUrl = localStorage.getItem("fb_url") || DEFAULT_FIREBASE_URL;
+let elecRate = parseFloat(localStorage.getItem("elec_rate")) || 4.50;
+let historyLogs = [];
+let powerSeries = [];
+let timeLabels = [];
+
+document.getElementById("fbUrlInput").value = fbBaseUrl;
+document.getElementById("rateInput").value = elecRate;
+document.getElementById("rep-rate").innerText = elecRate.toFixed(2) + " บาท/หน่วย";
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.innerText = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function saveSettings() {
+  let url = document.getElementById("fbUrlInput").value.trim();
+  if (url.endsWith("/")) url = url.slice(0, -1);
+  if (url.endsWith("/meter.json")) url = url.replace("/meter.json", "");
+  fbBaseUrl = url;
+  elecRate = parseFloat(document.getElementById("rateInput").value) || 4.50;
+  localStorage.setItem("fb_url", fbBaseUrl);
+  localStorage.setItem("elec_rate", elecRate);
+  document.getElementById("rep-rate").innerText = elecRate.toFixed(2) + " บาท/หน่วย";
+  showToast("บันทึกการตั้งค่าเรียบร้อยแล้ว");
+  fetchRealEnergyData(true);
+}
+
+// ฟังก์ชันดึงค่าจริงจาก Firebase Realtime Database
+async function fetchRealEnergyData(manual = false) {
+  const banner = document.getElementById("connBanner");
+  const connText = document.getElementById("connText");
+  const sideStatus = document.getElementById("sideStatus");
+
+  if (!fbBaseUrl) {
+    banner.classList.remove("live");
+    connText.innerText = "⚠️ ยังไม่ได้ใส่ลิงก์ Firebase — กดที่เมนู 'ตั้งค่า Firebase' เพื่อวางลิงก์ฐานข้อมูล";
+    if (manual) showToast("กรุณาใส่ลิงก์ Firebase ในหน้าตั้งค่าก่อนครับ");
+    return;
+  }
+
+  try {
+    const res = await fetch(fbBaseUrl + "/meter.json");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+
+    if (!data) {
+      banner.classList.remove("live");
+      connText.innerText = "⏳ เชื่อมต่อ Firebase สำเร็จ แต่ยังไม่มีข้อมูลใน /meter (รอรับค่าจาก ESP8266)";
+      return;
+    }
+
+    const v = Number(data.voltage || 0);
+    const a = Number(data.current || 0);
+    const w = Number(data.power || 0);
+    const kwh = Number(data.energy || 0);
+    const hz = Number(data.frequency || 0);
+    const pf = Number(data.pf || 0);
+
+    // อัปเดตตัวเลขทั้ง 6 ค่าบนหน้าเว็บ
+    document.getElementById("val-v").innerText = v.toFixed(1);
+    document.getElementById("val-a").innerText = a.toFixed(2);
+    document.getElementById("val-w").innerText = w.toFixed(1);
+    document.getElementById("val-kwh").innerText = kwh.toFixed(2);
+    document.getElementById("val-hz").innerText = hz.toFixed(1);
+    document.getElementById("val-pf").innerText = pf.toFixed(2);
+
+    // คำนวณเปอร์เซ็นต์โหลด (เต็ม 500W) และค่าไฟ
+    const loadPct = Math.min(100, (w / 500) * 100);
+    document.getElementById("load-pct").innerText = loadPct.toFixed(0) + "%";
+    document.getElementById("load-bar").style.width = loadPct + "%";
+
+    const cost = kwh * elecRate;
+    document.getElementById("est-cost").innerText = cost.toFixed(2) + " ฿";
+    document.getElementById("rep-kwh").innerText = kwh.toFixed(2) + " kWh";
+    document.getElementById("rep-cost").innerText = cost.toFixed(2) + " บาท";
+
+    // อัปเดตสถานะการเชื่อมต่อ
+    const nowStr = new Date().toLocaleTimeString("th-TH");
+    banner.classList.add("live");
+    connText.innerText = "● เชื่อมต่อข้อมูลจริงจากบอร์ดสำเร็จ (Live Data)";
+    document.getElementById("lastUpdate").innerText = "อัปเดตล่าสุด: " + nowStr;
+    sideStatus.innerHTML = "● ออนไลน์ (รับค่าจริง)<br>อัปเดตล่าสุด: " + nowStr + "<br>พิกัดสูงสุด: 500 W";
+
+    // บันทึกลงกราฟและตารางประวัติ
+    powerSeries.push(w);
+    timeLabels.push(nowStr);
+    if (powerSeries.length > 20) { powerSeries.shift(); timeLabels.shift(); }
+    drawChart("liveChart");
+    drawChart("liveChart2");
+
+    historyLogs.unshift({ time: nowStr, v, a, w, kwh, hz, pf });
+    if (historyLogs.length > 50) historyLogs.pop();
+    renderHistory();
+
+    if (manual) showToast("อัปเดตข้อมูลล่าสุดเรียบร้อย");
+  } catch (err) {
+    banner.classList.remove("live");
+    connText.innerText = "❌ ไม่สามารถดึงข้อมูลได้ ตรวจสอบลิงก์ Firebase หรืออินเทอร์เน็ต";
+  }
+}
+
+function renderHistory() {
+  const tbody = document.getElementById("historyBody");
+  if (!historyLogs.length) return;
+  tbody.innerHTML = historyLogs.map(r => `
+    <tr>
+      <td>${r.time}</td>
+      <td><strong>${r.v.toFixed(1)}</strong></td>
+      <td>${r.a.toFixed(2)}</td>
+      <td>${r.w.toFixed(1)}</td>
+      <td>${r.kwh.toFixed(2)}</td>
+      <td>${r.hz.toFixed(1)}</td>
+      <td>${r.pf.toFixed(2)}</td>
+      <td><span class="tag ${r.w > 500 ? 'warn' : ''}">${r.w > 500 ? 'เกิน 500W' : 'ปกติ'}</span></td>
+    </tr>
+  `).join("");
+}
+
+function drawChart(canvasId) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  if (!rect.width) return;
+  c.width = rect.width * dpr;
+  c.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const w = rect.width, h = rect.height;
+  ctx.clearRect(0, 0, w, h);
+  if (powerSeries.length < 2) {
+    ctx.fillStyle = "#8fa0ba";
+    ctx.font = "12px sans-serif";
+    ctx.fillText("รอข้อมูลอย่างน้อย 2 จุดเพื่อวาดกราฟ...", 20, h / 2);
+    return;
+  }
+
+  const pad = 28;
+  const maxVal = Math.max(500, ...powerSeries);
+  ctx.strokeStyle = "#2864e8";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  powerSeries.forEach((val, i) => {
+    const x = pad + (i / (powerSeries.length - 1)) * (w - pad * 2);
+    const y = h - pad - (val / maxVal) * (h - pad * 2);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+}
+
+function exportCSV() {
+  if (!historyLogs.length) return showToast("ยังไม่มีข้อมูลสำหรับส่งออก CSV");
+  const rows = [["Time", "Voltage(V)", "Current(A)", "Power(W)", "Energy(kWh)", "Frequency(Hz)", "PF"]];
+  historyLogs.forEach(r => rows.push([r.time, r.v, r.a, r.w, r.kwh, r.hz, r.pf]));
+  const csv = "data:text/csv;charset=utf-8," + rows.map(e => e.join(",")).join("\n");
+  const link = document.createElement("a");
+  link.setAttribute("href", encodeURI(csv));
+  link.setAttribute("download", "energy_meter_log.csv");
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+// ระบบเปลี่ยนหน้าและธีมมืด/สว่าง
+document.querySelectorAll("[data-page]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const page = btn.dataset.page;
+    document.querySelectorAll("[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+    document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === "sec-" + page));
+    document.getElementById("pageTitle").innerText = btn.innerText.replace(/^[^\s]+\s/, "");
+    document.getElementById("sidebar").classList.remove("open");
+    setTimeout(() => { drawChart("liveChart"); drawChart("liveChart2"); }, 50);
+  });
+});
+
+document.getElementById("menuBtn").onclick = () => document.getElementById("sidebar").classList.toggle("open");
+document.getElementById("themeBtn").onclick = () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+  document.getElementById("themeBtn").innerText = isDark ? "🌙" : "☀️";
+};
+
+// เริ่มดึงข้อมูลอัตโนมัติทุก 3 วินาที
+setInterval(() => fetchRealEnergyData(false), 3000);
+fetchRealEnergyData(false);
 </script>
-</body></html>
+</body>
+</html>
+
