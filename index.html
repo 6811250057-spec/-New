@@ -576,4 +576,57 @@ fetchRealEnergyData(false);
 </div>
 
 
+<script>
+  // ฟังก์ชันอัปเดตการ์ดแบตเตอรี่ (เรียกใช้ทุกครั้งที่ดึงข้อมูลจาก Firebase)
+  function updateBatteryUI(voltage, acVoltage = 220) {
+    const vEl = document.getElementById("battVolt");
+    const pEl = document.getElementById("battPercent");
+    const barEl = document.getElementById("battBar");
+    const badgeEl = document.getElementById("powerSourceBadge");
+
+    if (voltage === undefined || voltage === null || isNaN(voltage)) {
+      vEl.textContent = "--.-";
+      pEl.textContent = "--";
+      barEl.style.width = "0%";
+      badgeEl.textContent = "ไม่มีข้อมูลแบต";
+      return;
+    }
+
+    const v = parseFloat(voltage);
+    vEl.textContent = v.toFixed(2);
+
+    // แปลงแรงดัน LiFePO4 4S (10.8V - 14.4V) เป็นเปอร์เซ็นต์ 0% - 100%
+    let pct = Math.round(((v - 10.8) / (14.4 - 10.8)) * 100);
+    if (pct > 100) pct = 100;
+    if (pct < 0) pct = 0;
+
+    pEl.textContent = pct;
+    barEl.style.width = pct + "%";
+
+    // เปลี่ยนสีหลอดตามระดับแบต
+    if (pct >= 50) {
+      barEl.style.background = "#22c55e"; // เขียว (แบตเยอะ)
+      pEl.style.color = "#4ade80";
+    } else if (pct >= 20) {
+      barEl.style.background = "#f59e0b"; // เหลืองส้ม (ปานกลาง)
+      pEl.style.color = "#fbbf24";
+    } else {
+      barEl.style.background = "#ef4444"; // แดง (ใกล้หมด)
+      pEl.style.color = "#f87171";
+    }
+
+    // เช็กสถานะไฟบ้าน (ถ้าไฟบ้านต่ำกว่า 100V แปลว่าไฟดับ ระบบสลับมาใช้แบต)
+    if (acVoltage !== undefined && parseFloat(acVoltage) < 100) {
+      badgeEl.textContent = "⚡ ใช้แบตสำรอง (ไฟบ้านดับ)";
+      badgeEl.style.background = "#7f1d1d";
+      badgeEl.style.color = "#fca5a5";
+    } else {
+      badgeEl.textContent = "🔌 ใช้ไฟบ้านปกติ (สแตนด์บาย)";
+      badgeEl.style.background = "#065f46";
+      badgeEl.style.color = "#34d399";
+    }
+  }
+</script>
+
+
 
