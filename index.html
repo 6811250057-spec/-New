@@ -516,4 +516,35 @@ fetchRealEnergyData(false);
 </script>
 </body>
 </html>
+<!-- หน้าต่างล็อกอินก่อนเข้าเว็บ -->
+<div id="loginOverlay" style="position:fixed; inset:0; background:#0f172a; z-index:9999; display:flex; align-items:center; justify-content:center; font-family:sans-serif;">
+  <div style="background:#1e293b; padding:32px; border-radius:16px; width:90%; max-width:360px; text-align:center; color:#fff; box-shadow:0 10px 25px rgba(0,0,0,0.5);">
+    <h2 style="margin-top:0; font-size:20px;">เข้าสู่ระบบ Energy Monitor</h2>
+    <p style="font-size:14px; color:#94a3b8; margin-bottom:20px;">กรุณากรอกรหัสผ่านเพื่อดูข้อมูล</p>
+    <input type="password" id="passInput" placeholder="กรอกรหัสผ่าน" style="width:100%; padding:12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; box-sizing:border-box; margin-bottom:12px; font-size:16px;">
+    <button onclick="checkPass()" style="width:100%; padding:12px; border-radius:8px; border:none; background:#3b82f6; color:#fff; font-size:16px; font-weight:bold; cursor:pointer;">เข้าสู่ระบบ</button>
+    <p id="loginErr" style="color:#f87171; font-size:13px; margin-top:12px; display:none;">รหัสผ่านไม่ถูกต้อง</p>
+  </div>
+</div>
+
+<script>
+  const SITE_PASSWORD = "1234"; // เปลี่ยนรหัสผ่านตรงนี้
+
+  // ถ้าเคยใส่รหัสถูกแล้วในเครื่องนี้ ไม่ต้องถามซ้ำ
+  if (localStorage.getItem("energy_auth") === "true") {
+    document.getElementById("loginOverlay").style.display = "none";
+  }
+
+  function checkPass() {
+    const val = document.getElementById("passInput").value;
+    if (val === SITE_PASSWORD) {
+      localStorage.setItem("energy_auth", "true");
+      document.getElementById("loginOverlay").style.display = "none";
+    } else {
+      document.getElementById("loginErr").style.display = "block";
+    }
+  }
+</script>
+
+
 
