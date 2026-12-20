@@ -546,5 +546,34 @@ fetchRealEnergyData(false);
   }
 </script>
 
+<!-- การ์ดแสดงค่าแบตเตอรี่ LiFePO4 4S -->
+<div class="battery-card" style="background:#1e293b; border:1px solid #334155; border-radius:16px; padding:20px; color:#f8fafc; font-family:sans-serif; margin-top:16px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <span style="font-size:15px; color:#94a3b8; font-weight:bold;">🔋 แบตเตอรี่สำรอง (LiFePO4 4S)</span>
+    <span id="powerSourceBadge" style="font-size:12px; padding:4px 10px; border-radius:99px; background:#065f46; color:#34d399; font-weight:bold;">กำลังรอข้อมูล...</span>
+  </div>
+
+  <div style="display:flex; align-items:baseline; gap:16px; margin-bottom:12px;">
+    <div>
+      <span id="battVolt" style="font-size:32px; font-weight:bold; color:#38bdf8;">--.-</span>
+      <span style="font-size:16px; color:#94a3b8;">V</span>
+    </div>
+    <div style="border-left:1px solid #334155; padding-left:16px;">
+      <span id="battPercent" style="font-size:28px; font-weight:bold; color:#4ade80;">--</span>
+      <span style="font-size:16px; color:#94a3b8;">%</span>
+    </div>
+  </div>
+
+  <!-- หลอดแสดงระดับแบตเตอรี่ -->
+  <div style="width:100%; height:14px; background:#0f172a; border-radius:99px; overflow:hidden; border:1px solid #334155;">
+    <div id="battBar" style="width:0%; height:100%; background:#22c55e; transition:width 0.5s ease, background 0.5s ease;"></div>
+  </div>
+  <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b; margin-top:6px;">
+    <span>0% (10.8V)</span>
+    <span>ปกติ (12.8V)</span>
+    <span>100% (14.4V)</span>
+  </div>
+</div>
+
 
 
